@@ -21,6 +21,13 @@ public class PrenotazioneEntity {
     private UtenteEntity utente;
     @Column(name = "numero_posti")
     private int numeroPosti;
-    @Column(name = "creata_il", insertable = false, updatable = false)
+    @Column(name = "creata_il")
     private LocalDateTime creataIl;
+
+    @PrePersist
+    void prePersist() {
+        if (creataIl == null) {
+            creataIl = LocalDateTime.now();
+        }
+    }
 }
